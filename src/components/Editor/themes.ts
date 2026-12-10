@@ -52,6 +52,7 @@ function baseEditorTheme(isDark: boolean) {
       ".cm-lintRange-active": { backgroundColor: "var(--editor-selection)" },
       ".cm-lintPoint-error::after": { borderBottomColor: "var(--editor-error)" },
       ".cm-lintPoint-warning::after": { borderBottomColor: "var(--editor-warning)" },
+      ".cm-tooltip-lint": { maxWidth: "min(500px, calc(100vw - var(--space-6)))" },
       ".cm-diagnostic-error": { borderLeftColor: "var(--error)" },
       ".cm-diagnostic-warning": { borderLeftColor: "var(--warning)" },
       ".cm-diagnostic-info, .cm-diagnostic-hint": { borderLeftColor: "var(--text-muted)" },

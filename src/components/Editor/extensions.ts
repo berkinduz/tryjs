@@ -37,6 +37,7 @@ import {
   rectangularSelection,
   EditorView,
   ViewPlugin,
+  tooltips,
 } from "@codemirror/view";
 import type { ViewUpdate } from "@codemirror/view";
 import type { Language } from "../../utils/playground";
@@ -119,6 +120,15 @@ const keyboardScroll = ViewPlugin.define(view => {
   };
 });
 
+// Tooltips render inside the isolated editor pane, so the action bar would cover any part
+// placed above the editor. Bounding their vertical space flips first-line tooltips below.
+const editorTooltips = tooltips({
+  tooltipSpace(view) {
+    const { top, bottom } = view.dom.getBoundingClientRect();
+    return { top, bottom, left: 0, right: view.dom.ownerDocument.documentElement.clientWidth };
+  },
+});
+
 function editorCompletions(automatic: boolean): Extension {
   return autocompletion({
     activateOnTyping: automatic,
@@ -173,6 +183,7 @@ export function createExtensions(
     themeCompartment.of(getThemeExtension(uiTheme, syntaxThemeId)),
     // Core
     keyboardScroll,
+    editorTooltips,
     lineNumbers(),
     highlightActiveLineGutter(),
     highlightSpecialChars(),

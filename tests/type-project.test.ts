@@ -30,6 +30,14 @@ test("official built-in types accept Promise.allSettled and retain real type err
   project.environment.languageService.dispose();
 });
 
+test("strictNullChecks reports possibly-null access without enabling the rest of strict mode", () => {
+  const project = createTypeProject(ts, libraries);
+  assert.ok(diagnostics(project, 'const name: string = null;').some((message) => /not assignable/.test(message)));
+  assert.ok(diagnostics(project, 'const found = [1, 2].find(n => n > 1); console.log(found.toFixed());').some((message) => /possibly 'undefined'/.test(message)));
+  assert.deepEqual(diagnostics(project, 'function greet(name) { return "hi " + name; } console.log(greet("a"));'), []);
+  project.environment.languageService.dispose();
+});
+
 test("top-level await matches the module-capable playground runtime", () => {
   const project = createTypeProject(ts, libraries);
   assert.deepEqual(diagnostics(project, 'const results = await Promise.allSettled([Promise.resolve(1)]); console.log(results);'), []);

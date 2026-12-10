@@ -20,6 +20,7 @@ export function createTypeProject(compiler: TypeScript, libraries: Map<string, s
       jsx: compiler.JsxEmit.ReactJSX,
       lib: ["lib.es2024.d.ts", "lib.dom.d.ts", "lib.dom.iterable.d.ts", "lib.dom.asynciterable.d.ts"],
       strict: false,
+      strictNullChecks: true,
       skipLibCheck: true,
       esModuleInterop: true,
       allowSyntheticDefaultImports: true,

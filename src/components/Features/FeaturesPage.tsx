@@ -152,7 +152,12 @@ export function FeaturesPage() {
                 ))}
                 <p class="features-sharing__note">
                   Shared links contain your code. Send them to people who should
-                  have access.
+                  have access. To check what your recipient sees, open the copied
+                  link in a private window or{" "}
+                  <a href="https://cloudbrowser.tv/browser-in-browser">
+                    a separate browser
+                  </a>{" "}
+                  and check the output there.
                 </p>
               </div>
               <figure class="features-saves">

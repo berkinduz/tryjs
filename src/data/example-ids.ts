@@ -62,6 +62,8 @@ export const EXAMPLE_IDS = [
   "react-usereducer",
   "react-custom-hook",
   "react-controlled-input",
+  "react-usestate",
+  "array-find-some-every",
 ] as const;
 
 export type ExampleId = (typeof EXAMPLE_IDS)[number];

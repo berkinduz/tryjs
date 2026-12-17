@@ -736,6 +736,42 @@ const steps = range(3);
 console.log("First:", steps.next().value);
 console.log("Next:", steps.next().value);`,
   },
+  {
+    slug: "array-find-some-every",
+    title: "Search an array with find, some, and every",
+    description: "Find one matching item, or ask whether any or all items match.",
+    seoTitle: "JavaScript Array find, some, and every Examples",
+    seoDescription: "Use find, some, and every on a JavaScript array. Find one product, check whether a name exists, and confirm that every price is set.",
+    language: "javascript",
+    tags: ["Arrays", "Data", "Search"],
+    goal: "solve",
+    longDescription: "find returns the first item that matches, or undefined. some returns true when at least one item matches. every returns true only when all items match. They stop as soon as the answer is known.",
+    howItWorks: [
+      { heading: "Take the first match", body: "find walks the products until price is greater than 20 and returns that product. Later products are not checked." },
+      { heading: "Ask a yes or no question", body: "some stops at the first pen and returns true. every checks that each product has a price above 0 and returns true only if none fail." },
+    ],
+    commonMistakes: ["Using find when you need every match. filter returns the full list.", "Treating a missing find result as an object and reading .name from undefined."],
+    whenToUse: "Use these methods when you need one item or a boolean, instead of writing a loop that keeps a flag.",
+    faq: [
+      { question: "What does find return when nothing matches?", answer: "It returns undefined. Check the result before reading a property from it." },
+      { question: "Does every return true for an empty array?", answer: "Yes. There is no item that fails the test, so the result is true." },
+    ],
+    tryThis: "Change Backpack's price to 15. Found becomes undefined, so guard the name before printing it.",
+    expectedResult: "The console prints Found: Backpack, Has a pen: true, and Every item has a price: true.",
+    code: `const products = [
+  { name: "Notebook", price: 12 },
+  { name: "Pen", price: 2 },
+  { name: "Backpack", price: 40 },
+];
+
+const backpack = products.find(product => product.price > 20);
+const hasPen = products.some(product => product.name === "Pen");
+const allPriced = products.every(product => product.price > 0);
+
+console.log("Found:", backpack.name);
+console.log("Has a pen:", hasPen);
+console.log("Every item has a price:", allPriced);`,
+  },
 ];
 
 const typescriptExamples: Guide[] = [

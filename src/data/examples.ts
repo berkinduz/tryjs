@@ -2,9 +2,11 @@ import { getAllSnippets } from "./snippets.ts";
 import type { Snippet } from "./snippet-types.ts";
 import {
   playgroundLabel,
+  playgroundPath,
   playgroundSurface,
   type PlaygroundState,
 } from "../utils/playground.ts";
+import { encodeToHash } from "../utils/share.ts";
 
 export const TECHNOLOGIES = [
   "All",
@@ -226,6 +228,33 @@ export function relatedExamples(current: Example): Example[] {
     .filter((example) => example.slug !== current.slug)
     .sort((a, b) => score(b) - score(a))
     .slice(0, 3);
+}
+
+const NEIGHBORS: Record<string, readonly [string, string]> = {
+  "canvas-drawing": ["css-grid-layout", "css-flexbox-centering"],
+  "promise-all": ["fetch-async-await", "async-await"],
+  "nullish-coalescing": ["optional-chaining", "destructuring"],
+  "for-of-vs-for-in": ["map-filter-reduce", "array-find-some-every"],
+  "map-filter-reduce": ["array-find-some-every", "for-of-vs-for-in"],
+  "array-find-some-every": ["map-filter-reduce", "for-of-vs-for-in"],
+  "fetch-async-await": ["promise-all", "async-await"],
+  "react-usestate": ["react-controlled-input", "react-useeffect-cleanup"],
+  "utility-types": ["generics", "type-guards"],
+  generics: ["utility-types", "typescript-mapped-types"],
+  "type-guards": ["utility-types", "discriminated-unions"],
+  "typescript-mapped-types": ["utility-types", "generics"],
+};
+
+export function neighborExamples(current: Example): Example[] {
+  const chosen = NEIGHBORS[current.slug]
+    ?.map((slug) => examples.find((example) => example.slug === slug))
+    .filter((example): example is Example => example !== undefined);
+  const related = chosen?.length === 2 ? chosen : relatedExamples(current).slice(0, 2);
+  return related;
+}
+
+export function examplePlaygroundHref(example: Example): string {
+  return `${playgroundPath(example.state)}${encodeToHash(example.state)}`;
 }
 
 export function exampleSources(

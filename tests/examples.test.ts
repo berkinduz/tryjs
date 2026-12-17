@@ -8,6 +8,8 @@ import {
   findExample,
   filterExamples,
   relatedExamples,
+  neighborExamples,
+  examplePlaygroundHref,
   exampleSources,
 } from "../src/data/examples.ts";
 import * as ids from "../src/data/example-ids.ts";
@@ -79,6 +81,25 @@ test("related examples favor an actual shared task or technology and never inclu
   assert.equal(new Set(related.map((item) => item.slug)).size, related.length);
 });
 
+test("every example links to two other examples and a playground", () => {
+  const pairs: Record<string, string[]> = {
+    "canvas-drawing": ["css-grid-layout", "css-flexbox-centering"],
+    "promise-all": ["fetch-async-await", "async-await"],
+    "nullish-coalescing": ["optional-chaining", "destructuring"],
+    "for-of-vs-for-in": ["map-filter-reduce", "array-find-some-every"],
+    "react-usestate": ["react-controlled-input", "react-useeffect-cleanup"],
+    "utility-types": ["generics", "type-guards"],
+  };
+  for (const example of getAllExamples()) {
+    const neighbors = neighborExamples(example).map((item) => item.slug);
+    assert.equal(neighbors.length, 2);
+    assert.equal(new Set(neighbors).size, 2);
+    assert.ok(!neighbors.includes(example.slug));
+    if (pairs[example.slug]) assert.deepEqual(neighbors, pairs[example.slug]);
+    assert.match(examplePlaygroundHref(example), /^\/(?:typescript|web|react)?#/);
+  }
+});
+
 test("package versions shown to users match the imports and shared React runtime", () => {
   assert.ok(
     findExample("zod-validation")!.state.code.includes(`zod@${ZOD_VERSION}`),
@@ -117,6 +138,7 @@ const consoleExampleResults = [
   ["typescript-enums-vs-unions", ["Union: shipped", "Enum: shipped", "Enum values: pending, shipped"]],
   ["typescript-satisfies", ["Home: /", "Settings require a sign-in: true"]],
   ["typescript-mapped-types", ["Dark mode: ON", "Compact view: OFF"]],
+  ["array-find-some-every", ["Found: Backpack", "Has a pen: true", "Every item has a price: true"]],
 ] as const;
 
 test("new guide pages publish their explanations and runnable examples", () => {
@@ -128,6 +150,7 @@ test("new guide pages publish their explanations and runnable examples", () => {
     "react-usereducer",
     "react-custom-hook",
     "react-controlled-input",
+    "react-usestate",
   ];
   for (const slug of [...consoleExampleResults.map(([slug]) => slug), ...visualSlugs]) {
     const example = findExample(slug);

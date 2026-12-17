@@ -1,8 +1,10 @@
 import { useEffect, useState } from "preact/hooks";
 import {
   exampleLabel,
+  examplePlaygroundHref,
   exampleSources,
   findExample,
+  neighborExamples,
   relatedExamples,
 } from "../../data/examples";
 import { findSnippetBySlug } from "../../data/snippets";
@@ -38,6 +40,9 @@ export function SnippetDetailPage({ slug }: { slug: string }) {
       </ExamplesLayout>
     );
   const related = relatedExamples(example);
+  const neighbors = neighborExamples(example);
+  const playgroundHref = examplePlaygroundHref(example);
+  const label = exampleLabel(example);
   const category = findSnippetBySlug(example.slug)?.category.name;
   const copyLink = async () => {
     try {
@@ -58,11 +63,13 @@ export function SnippetDetailPage({ slug }: { slug: string }) {
       <article>
         <header class="example-heading">
           <div class="example-heading__meta">
-            {category && <span>{category}</span>}
-            <span>{exampleLabel(example)}</span>
-            {example.tags.map((tag) => (
-              <span key={tag}>{tag}</span>
-            ))}
+            {category && category !== label && <span>{category}</span>}
+            <span>{label}</span>
+            {example.tags
+              .filter((tag) => tag !== label && tag !== category)
+              .map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
           </div>
           <h1>{example.seoTitle}</h1>
           <p>{example.description}</p>
@@ -81,7 +88,29 @@ export function SnippetDetailPage({ slug }: { slug: string }) {
           <strong>Try this</strong>
           <p>{example.tryThis}</p>
         </aside>
-        <LiveExample key={example.slug} example={example} />
+        <div class="example-stage">
+          <LiveExample key={example.slug} example={example} />
+          <aside class="example-result" aria-label="Result">
+            <h2>Result</h2>
+            <p>{example.expectedResult}</p>
+            <a
+              href={playgroundHref}
+              onClick={() =>
+                trackExampleActivity("opened", example.slug, "inline")
+              }
+            >
+              Open in playground <ExternalArrow />
+            </a>
+          </aside>
+        </div>
+        <nav class="example-next" aria-label="Related examples">
+          {neighbors.map((item) => (
+            <a key={item.slug} href={`/snippets/${item.slug}`}>
+              <span>Next</span>
+              {item.title}
+            </a>
+          ))}
+        </nav>
         <div class="example-after-run">
           <p>Useful? Help keep TryJS free and independent.</p>
           <a

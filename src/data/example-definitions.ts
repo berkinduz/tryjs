@@ -541,6 +541,40 @@ function reactRecipe(content: Omit<Snippet, "language" | "playground" | "environ
 
 const reactRecipes = [
   reactRecipe({
+    slug: "react-usestate",
+    title: "Store a value with React useState",
+    description: "Keep a counter on screen and change it with the setter from useState.",
+    seoTitle: "React useState Example — Counter and setState",
+    seoDescription: "Use React useState to store a counter. See the starting value, add one, and reset it in a runnable example.",
+    tags: ["React", "Hooks", "State"],
+    goal: "build",
+    longDescription: "Call useState with a starting value. It returns the current value and a setter. Updating the setter re-renders the component with the next value, which is what the counter on screen shows.",
+    howItWorks: [
+      { heading: "Start from a value", body: "useState(0) stores 0 for this component. The first render reads that 0 into count and shows Count: 0." },
+      { heading: "Replace it with the setter", body: "Add one calls setCount with count + 1. Reset calls setCount(0). React renders again with the value you passed." },
+    ],
+    commonMistakes: ["Changing count directly and expecting the screen to update.", "Reading a new state value on the same line as the setCount call. The current render still has the previous value."],
+    whenToUse: "Use useState for a value that belongs to one component and should change what that component shows, such as a count, a selected tab, or text the user is typing.",
+    faq: [
+      { question: "What does useState return?", answer: "An array of two items: the current state value and a function that sets the next value. The names count and setCount are a convention, not part of React." },
+      { question: "When should I use useReducer instead?", answer: "Use useReducer when the next value depends on several related fields or named actions. A single counter is a direct useState update." },
+    ],
+    tryThis: "Click Add one twice, then Reset. Change the initial 0 to 5 and reload the example to start from a different number.",
+    expectedResult: "The preview starts at Count: 0. Each Add one increases it by 1. Reset returns it to 0.",
+    code: `import { useState } from "react";
+
+export default function App() {
+  const [count, setCount] = useState(0);
+
+  return <main>
+    <h1>useState</h1>
+    <p>Count: <output>{count}</output></p>
+    <button onClick={() => setCount(count + 1)}>Add one</button>
+    <button onClick={() => setCount(0)}>Reset</button>
+  </main>;
+}`,
+  }),
+  reactRecipe({
     slug: "react-useeffect-cleanup",
     title: "Clean up a timer with React useEffect",
     description: "Start an interval when a component mounts and cancel it on unmount.",

@@ -50,6 +50,7 @@ export const playgroundGuides: Record<PlaygroundSurface, PlaygroundGuideContent>
     ],
     examples: [
       { slug: "map-filter-reduce", label: "Map, filter and reduce an array" },
+      { slug: "array-find-some-every", label: "Search an array with find, some, and every" },
       { slug: "sort-array-of-objects", label: "Sort an array of objects" },
       { slug: "remove-duplicates-from-array", label: "Remove duplicates from an array" },
       { slug: "format-date", label: "Format a date" },
@@ -196,6 +197,7 @@ export const playgroundGuides: Record<PlaygroundSurface, PlaygroundGuideContent>
       },
     ],
     examples: [
+      { slug: "react-usestate", label: "Store a value with useState" },
       { slug: "react-controlled-input", label: "Build a controlled input" },
       { slug: "react-useeffect-cleanup", label: "Clean up a React effect" },
       { slug: "react-usereducer", label: "Manage state with useReducer" },

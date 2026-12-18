@@ -109,7 +109,7 @@ export const FEATURES: FeatureSection[] = [
       {
         title: "Send a runnable example",
         description:
-          "Copy a runnable snapshot or an iframe embed. JS / TS also supports sharing a selection.",
+          "Copy a runnable snapshot or an iframe embed. With Copy selection link in JS / TS, include every declaration and import the selected code needs. Use Copy link to share the whole playground.",
       },
       {
         title: "Keep an idea in this browser",
